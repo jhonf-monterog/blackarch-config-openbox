@@ -1,0 +1,8 @@
+#
+# Set system-wide environment variables here for Openbox
+# User-specific variables should be placed in $HOME/.config/openbox/environment
+#
+
+# Qt apps (obconf-qt) use the GTK3 colors and dialogs: dark like the rest of
+# the desktop, the same as the GTK obconf of the ISO with its gtkrc.
+export QT_QPA_PLATFORMTHEME=gtk3

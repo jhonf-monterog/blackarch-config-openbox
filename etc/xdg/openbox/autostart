@@ -1,0 +1,8 @@
+#
+# These things are run when an Openbox X Session is started.
+# You may place a similar script in $HOME/.config/openbox/autostart
+# to run user-specific things.
+#
+
+### blackarch related ###
+feh --bg-scale /usr/share/blackarch/wallpaper.jpg &

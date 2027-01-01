@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<openbox_menu xmlns="http://openbox.org/3.4/menu">
+
+<menu id="terminals-menu" label="terminals">
+  <item label="terminal (green)">
+    <action name="Execute">
+      <command>urxvt -bg black -fg green</command>
+    </action>
+  </item>
+  <item label="terminal (grey)">
+    <action name="Execute">
+      <command>urxvt -bg black -fg grey</command>
+    </action>
+  </item>
+  <item label="terminal (purple)">
+    <action name="Execute">
+      <command>urxvt -bg black -fg purple</command>
+    </action>
+  </item>
+  <item label="terminal (red)">
+    <action name="Execute">
+      <command>urxvt -bg black -fg red</command>
+    </action>
+  </item>
+  <item label="terminal (white)">
+    <action name="Execute">
+      <command>urxvt -bg black -fg white</command>
+    </action>
+  </item>
+  <item label="terminal (yellow)">
+    <action name="Execute">
+      <command>urxvt -bg black -fg yellow</command>
+    </action>
+  </item>
+</menu>
+
+<menu id="browsers-menu" label="browsers">
+  <item label="brave">
+    <action name="Execute">
+      <command>brave</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+        <wmclass>brave-browser</wmclass>
+      </startupnotify>
+    </action>
+  </item>
+  <item label="chrome">
+    <action name="Execute">
+      <command>google-chrome-stable</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+        <wmclass>google-chrome</wmclass>
+      </startupnotify>
+    </action>
+  </item>
+</menu>
+
+<menu id="utilities-menu" label="utilities">
+  <item label="baobab">
+    <action name="Execute">
+      <command>baobab</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+        <wmclass>baobab</wmclass>
+      </startupnotify>
+    </action>
+  </item>
+  <item label="htop">
+    <action name="Execute">
+      <command>urxvt -title htop -e htop</command>
+    </action>
+  </item>
+  <item label="pcmanfm">
+    <action name="Execute">
+      <command>pcmanfm</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+        <wmclass>pcmanfm</wmclass>
+      </startupnotify>
+    </action>
+  </item>
+</menu>
+
+<!-- the menus of the BlackArch tools, one for each type -->
+
+<menu id="openbox-menu" label="openbox">
+  <item label="openbox configuration manager">
+    <action name="Execute">
+      <command>obconf-qt</command>
+      <startupnotify>
+        <enabled>yes</enabled>
+      </startupnotify>
+    </action>
+  </item>
+  <separator />
+  <item label="reconfigure openbox">
+    <action name="Reconfigure" />
+  </item>
+</menu>
+
+<menu id="root-menu" label="Openbox 3">
+  <separator label="applications" />
+  <menu id="browsers-menu"/>
+  <menu id="terminals-menu"/>
+  <menu id="utilities-menu"/>
+  <separator label="blackarch" />
+  <!-- and here they open -->
+  <separator label="system" />
+  <menu id="openbox-menu"/>
+  <item label="update">
+    <action name="Execute">
+      <command>urxvt -title update -e sh -c 'blackarch-update; echo; read -r -p "[Enter] closes this window " _'</command>
+    </action>
+  </item>
+  <separator label="exit" />
+  <item label="logout">
+    <action name="Exit">
+      <prompt>yes</prompt>
+    </action>
+  </item>
+  <item label="reboot">
+    <action name="Execute">
+      <prompt>Reboot the computer?</prompt>
+      <command>systemctl reboot</command>
+    </action>
+  </item>
+  <item label="shutdown">
+    <action name="Execute">
+      <prompt>Shut down the computer?</prompt>
+      <command>systemctl poweroff</command>
+    </action>
+  </item>
+</menu>
+
+</openbox_menu>
