@@ -6,3 +6,13 @@
 
 ### blackarch related ###
 feh --bg-scale /usr/share/blackarch/wallpaper.jpg &
+
+# feh paints the wallpaper at the size that the screen has at that moment. When the size changes
+# (the window of a virtual machine, another monitor) it is painted again: ~/.fehbg is what feh
+# painted the last time, so a wallpaper that the user chose with feh stays
+if command -v xev >/dev/null 2>&1; then
+  xev -root -event randr | while read -r event _; do
+    [ "$event" = RRScreenChangeNotify ] || continue
+    if [ -x "$HOME/.fehbg" ]; then "$HOME/.fehbg"; else feh --bg-scale /usr/share/blackarch/wallpaper.jpg; fi
+  done &
+fi
